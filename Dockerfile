@@ -1,4 +1,4 @@
-FROM php:8.3.36-apache as php-base
+FROM php:8.3.37-apache AS php-base
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -42,7 +42,7 @@ RUN apt-get -y update --fix-missing \
 #     && pecl install imagick \
 #     && docker-php-ext-enable imagick
 
-FROM php-base as final
+FROM php-base AS final
 
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 COPY ./src/composer.json ./src/composer.lock ./ 
