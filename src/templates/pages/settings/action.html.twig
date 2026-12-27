@@ -10,17 +10,7 @@
             <div class="row my-5" style="margin-left: 15px;">
             <div class="col-md-6">
                 {% if not framework_ready %}
-                    <h1><i class="fas fa-tools"></i></h1>
-                    <h2>Framework Not Ready</h2>
-                    <p style="color: red;">The framework is currnetly not available. Please check the logs in the <a href="/settings">settings page</a> for detailed information.</p>
-                    <p>
-                        <a href="/edgeapps">
-                            <button class="btn btn-icon btn-3 btn-secondary" type="button">
-                                <span class="btn-inner--icon" style="margin-right: 10px;"><i class="ni ni-bold-left"></i></span>
-                                <span class="btn-inner--text">Go back</span>
-                            </button>
-                        </a>
-                    </p>
+                    {{ include('partials/_framework_not_ready.html.twig', {retry: false}, with_context = false) }}
 
                 {% else %}
                     {% if result == "executing" %} 
@@ -58,28 +48,11 @@
                     {% endif %}
 
                     {% if result == "invalid_action" %}
-                        <h2 style="color: red;">Error: Invalid Action</h2>
-                        <a href="/edgeapps">
-                            <button class="btn btn-icon btn-3 btn-secondary" type="button">
-                                <span class="btn-inner--icon" style="margin-right: 10px;"><i class="ni ni-ungroup"></i></span>
-                                <span class="btn-inner--text">Go Back</span>
-                            </button></p>
-                        </a>
+                        {{ include('partials/_action_error.html.twig', {message: 'Invalid Action'}, with_context = false) }}
                     {% endif %}
 
                     {% if result == "error" %}
-                        <h1><i class="ni ni-support-16"></i></h1>
-                        <h2>Unexpected Error</h2>
-                        <p>A problem ocurred when performing this operation.</p>
-                        <p>
-                            <a href="/settings/logs" target="_blank">
-                                <button class="btn btn-icon btn-3 btn-secondary" type="button">
-                                    <span class="btn-inner--icon" style="margin-right: 10px;"><i class="ni ni-ungroup"></i></span>
-                                    <span class="btn-inner--text">See Detailed Logs</span>
-                                </button>
-                            </a>
-                        </p>
-                        
+                        {{ include('partials/_unexpected_error.html.twig', with_context = false) }}
                     {% endif %}
 
                 {% endif %}
